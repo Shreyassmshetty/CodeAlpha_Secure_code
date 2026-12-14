@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecureCode – Automated Secure Coding Review Tool</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">SecureCode</div>
+    <nav class="nav">
+      <a href="#scanner">Scanner</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#findings">Findings</a>
+      <a href="#compare">Before &amp; After</a>
+    </nav>
+    <button id="btnScanTop" class="btn-primary">Run Security Scan</button>
+  </header>
+
+  <main class="container">
+    <section id="scanner" class="panel">
+      <div class="panel-header">
+        <div>
+          <h1>Python Static Security Review</h1>
+          <p class="muted">Upload .py files or paste Python source code. Uploaded code is parsed via AST and never executed.</p>
+        </div>
+        <button id="btnLoadSample" class="btn-secondary">Load Sample Vulnerable App</button>
+      </div>
+
+      <div class="editor-grid">
+        <div class="upload-box">
+          <label for="fileInput" class="label">Upload Python Files (.py, max 100 KB each)</label>
+          <input id="fileInput" type="file" accept=".py" multiple />
+          <ul id="fileList" class="file-list"></ul>
+        </div>
+        <div class="code-box">
+          <label for="codeEditor" class="label">Paste Python Source Code</label>
+          <input id="filenameInput" type="text" value="app_snippet.py" class="text-input" />
+          <textarea id="codeEditor" rows="12" spellcheck="false" placeholder="# Paste Python source code here..."></textarea>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button id="btnScan" class="btn-primary">Run Security Scan</button>
+        <span id="scanError" class="error-text"></span>
+      </div>
+    </section>
+
+    <section id="dashboard" class="panel hidden">
+      <div class="panel-header">
+        <h2>Security Summary</h2>
+        <div class="export-actions">
+          <button id="btnExportJson" class="btn-secondary">Download JSON</button>
+          <button id="btnExportPdf" class="btn-secondary">Download PDF</button>
+        </div>
+      </div>
+
+      <div id="metricsGrid" class="metrics-grid"></div>
+      <p id="scoreDisclaimer" class="disclaimer"></p>
+      <div id="toolsPanel" class="tools-grid"></div>
+    </section>
+
+    <section id="findings" class="panel hidden">
+      <h2>Security Findings</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Severity</th>
+              <th>Vulnerability</th>
+              <th>Location</th>
+              <th>Engine</th>
+            </tr>
+          </thead>
+          <tbody id="findingsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="compare" class="panel hidden">
+      <h2>Before &amp; After Remediation Comparison</h2>
+      <div id="comparisonDetail" class="comparison-detail"></div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

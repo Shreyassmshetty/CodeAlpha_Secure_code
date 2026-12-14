@@ -1,0 +1,6 @@
+{
+  "name": "SecureCode – Automated Secure Coding Review Tool",
+  "description": "Web-based Python static application security testing (SAST) workbench with AST analysis, Bandit and Semgrep integration, remediation comparisons, and PDF/JSON reporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
